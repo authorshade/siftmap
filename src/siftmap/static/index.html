@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>siftmap</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <span class="brand"><img src="/static/icon.svg" alt="" width="22" height="22">siftmap</span>
+    <form id="scan-form">
+      <input id="path" type="text" spellcheck="false" autocomplete="off" data-t-label="folder" data-t-placeholder="folder">
+      <button type="button" id="browse" data-t="browse"></button>
+      <button type="submit" id="scan" class="primary" data-t="scan"></button>
+    </form>
+    <details id="options" class="menu">
+      <summary data-t="options"></summary>
+      <div class="menu-body">
+        <label><input type="checkbox" id="opt-hidden"> <span data-t="optHidden"></span></label>
+        <label><input type="checkbox" id="opt-repos"> <span data-t="optRepos"></span></label>
+        <p class="note" data-t="optReposNote"></p>
+      </div>
+    </details>
+    <button type="button" id="undo" hidden data-t="undo"></button>
+    <button type="button" id="language" data-t-label="switchLanguage"></button>
+  </header>
+
+  <main>
+    <aside id="lists" hidden>
+      <div id="stats"></div>
+      <div role="tablist" class="tabs">
+        <button role="tab" id="tab-clusters" aria-controls="clusters"></button>
+        <button role="tab" id="tab-duplicates" aria-controls="duplicates"></button>
+      </div>
+      <div id="clusters" role="tabpanel" aria-labelledby="tab-clusters"></div>
+      <div id="duplicates" role="tabpanel" aria-labelledby="tab-duplicates" hidden></div>
+    </aside>
+
+    <section id="map-area">
+      <div id="map"></div>
+      <div id="message"></div>
+      <div id="controls" hidden>
+        <label><span data-t="textSlider"></span> <output id="text-value"></output>
+          <input type="range" id="text-threshold" max="0.95" step="0.01"></label>
+        <label><span data-t="imageSlider"></span> <output id="image-value"></output>
+          <input type="range" id="image-threshold" min="0.75" max="1" step="0.01"></label>
+        <label class="check"><input type="checkbox" id="singles"> <span data-t="singles"></span></label>
+        <button type="button" id="fit" data-t="fit"></button>
+      </div>
+      <div id="legend" hidden></div>
+      <div id="selection" hidden>
+        <span id="selection-text"></span>
+        <button type="button" id="selection-collect" data-t="collect"></button>
+        <button type="button" id="selection-trash" class="danger" data-t="trash"></button>
+        <button type="button" id="selection-clear" data-t="clear"></button>
+      </div>
+    </section>
+
+    <aside id="details" hidden></aside>
+  </main>
+
+  <dialog id="folder-dialog">
+    <h2 data-t="pickFolder"></h2>
+    <p id="folder-path" class="path"></p>
+    <ul id="folder-list"></ul>
+    <div class="actions">
+      <button type="button" id="folder-cancel" data-t="cancel"></button>
+      <button type="button" id="folder-ok" class="primary" data-t="useFolder"></button>
+    </div>
+  </dialog>
+
+  <dialog id="ask-dialog">
+    <form method="dialog">
+      <h2 id="ask-title"></h2>
+      <p id="ask-text"></p>
+      <ul id="ask-list"></ul>
+      <input type="text" id="ask-input" maxlength="120" data-t-label="folderName">
+      <div class="actions">
+        <button value="cancel" formnovalidate data-t="cancel"></button>
+        <button value="ok" id="ask-ok"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+
+  <script src="/static/vendor/cytoscape.min.js"></script>
+  <script src="/static/vendor/layout-base.js"></script>
+  <script src="/static/vendor/cose-base.js"></script>
+  <script src="/static/vendor/cytoscape-fcose.js"></script>
+  <script src="/static/strings.js"></script>
+  <script src="/static/map.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
