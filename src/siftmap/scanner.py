@@ -56,7 +56,8 @@ def check_root(raw: str | Path) -> Path:
         exact = [system_drive]
     else:
         names = ("/bin", "/boot", "/dev", "/etc", "/lib", "/proc", "/sbin", "/sys", "/usr")
-        blocked = [Path(p) for p in (*names, "/System", "/Library", "/Applications")]
+        # On macOS /etc is a link to /private/etc, and root is already resolved.
+        blocked = [Path(p).resolve() for p in (*names, "/System", "/Library", "/Applications")]
         exact = [Path("/")]
     if root in exact or any(root == b or b in root.parents for b in blocked):
         raise UnsafeRootError(f"{root} is a system folder")
