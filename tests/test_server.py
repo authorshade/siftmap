@@ -1,3 +1,5 @@
+import subprocess
+import sys
 import time
 
 import pytest
@@ -90,3 +92,25 @@ def test_folder_picker(client, library):
     listing = client.get("/api/folders", params={"path": str(library)}).json()
     assert [f["name"] for f in listing["folders"]] == ["downloads", "home", "photos", "recipes"]
     assert client.get("/api/folders", params={"path": "relative"}).status_code == 404
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="uses Windows file attributes")
+def test_folder_picker_leaves_out_hidden_links(client, tmp_path):
+    import _winapi
+
+    (tmp_path / "Documents").mkdir()
+    link = tmp_path / "Application Data"
+    _winapi.CreateJunction(str(tmp_path / "Documents"), str(link))
+    subprocess.run(["attrib", "+h", "+s", "/l", str(link)], check=True)
+    listing = client.get("/api/folders", params={"path": str(tmp_path)}).json()
+    assert "Application Data" not in [f["name"] for f in listing["folders"]]
+
+
+def test_offers_a_new_scan_once_the_model_is_there(client, monkeypatch):
+    monkeypatch.setattr(embeddings, "download_model", lambda: None)
+    client.post("/api/model", json={})
+    for _ in range(100):
+        if client.get("/api/status").json()["model"] != "downloading":
+            break
+        time.sleep(0.02)
+    assert client.get("/api/status").json()["model"] == "ready"

@@ -48,6 +48,7 @@ class SemanticEmbedder:
     floor = 0.40
 
     def __init__(self, download: bool = False):
+        _quiet_downloads()
         from fastembed import TextEmbedding
 
         self.name = model_name()
@@ -95,6 +96,16 @@ class WordEmbedder:
         seen_in = (vectors > 0).sum(axis=0)
         idf = np.log((1 + len(vectors)) / (1 + seen_in)) + 0.1
         return unit_rows(vectors * idf.astype(np.float32))
+
+
+def _quiet_downloads() -> None:
+    """The libraries suggest tokens and call a model that is not there yet an error."""
+    from loguru import logger  # comes with fastembed
+
+    logger.disable("fastembed")
+    os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+    os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
+    logging.getLogger("huggingface_hub").setLevel(logging.ERROR)
 
 
 def model_dir() -> Path:

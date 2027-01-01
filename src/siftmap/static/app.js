@@ -197,10 +197,11 @@ function renderStats() {
     stats.hidden_clusters ? el("div", { textContent: t("hiddenClusters", stats.hidden_clusters) }) : null,
   ].filter(Boolean);
   if (embedder.startsWith("words")) {
-    const busy = state.model === "downloading";
-    const button = el("button", { type: "button", disabled: busy, textContent: t(busy ? "modelDownloading" : "getModel") });
-    button.onclick = guarded(downloadModel);
-    parts.push(el("p", { className: "note", textContent: t("wordsOnly") }), button);
+    const busy = state.model === "downloading", ready = state.model === "ready";
+    const label = busy ? "modelDownloading" : ready ? "rescan" : "getModel";
+    const button = el("button", { type: "button", disabled: busy, textContent: t(label) });
+    button.onclick = ready ? () => $("scan-form").requestSubmit() : guarded(downloadModel);
+    parts.push(el("p", { className: "note", textContent: t(ready ? "modelReady" : "wordsOnly") }), button);
   }
   $("stats").replaceChildren(...parts);
 }

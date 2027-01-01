@@ -64,6 +64,11 @@ def check_root(raw: str | Path) -> Path:
     return root
 
 
+def is_hidden(entry: os.DirEntry) -> bool:
+    attrs = getattr(entry.stat(follow_symlinks=False), "st_file_attributes", 0)
+    return entry.name.startswith(".") or bool(attrs & _HIDDEN_OR_SYSTEM)
+
+
 def _is_link(entry: os.DirEntry) -> bool:
     if entry.is_symlink():
         return True
@@ -101,8 +106,7 @@ def walk(
                     continue
                 info = entry.stat(follow_symlinks=False)
                 attrs = getattr(info, "st_file_attributes", 0)
-                hidden = entry.name.startswith(".") or bool(attrs & _HIDDEN_OR_SYSTEM)
-                if hidden and not options.include_hidden:
+                if is_hidden(entry) and not options.include_hidden:
                     continue
                 if entry.is_dir(follow_symlinks=False):
                     if entry.name.lower() not in SKIP_DIRS and entry.name != ".git":

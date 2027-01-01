@@ -27,7 +27,7 @@ from siftmap.config import GraphOptions, ScanOptions, data_dir
 from siftmap.graph import describe
 from siftmap.images import make_thumbnail
 from siftmap.pipeline import Progress, ScanCancelled, ScanResult, scan
-from siftmap.scanner import UnsafeRootError, check_root
+from siftmap.scanner import UnsafeRootError, check_root, is_hidden
 
 log = logging.getLogger(__name__)
 
@@ -60,7 +60,7 @@ class Session:
         self.result: ScanResult | None = None
         self.progress: Progress | None = None
         self.scan_error = ""
-        self.model_state = "idle"  # idle, downloading, failed
+        self.model_state = "idle"  # idle, downloading, ready, failed
         # Held while files or the result change.
         self.lock = threading.RLock()
 
@@ -100,7 +100,7 @@ class Session:
     def _download(self) -> None:
         try:
             embeddings.download_model()
-            self.model_state = "idle"
+            self.model_state = "ready"
         except Exception:
             log.exception("Model download failed")
             self.model_state = "failed"
@@ -296,10 +296,9 @@ def list_folders(raw: str) -> dict:
     try:
         with os.scandir(path) as entries:
             for entry in entries:
-                if entry.name.startswith((".", "$")):
-                    continue
                 try:
-                    if entry.is_dir(follow_symlinks=False):
+                    # Windows keeps hidden links like "Application Data" that nobody can open.
+                    if entry.is_dir(follow_symlinks=False) and not is_hidden(entry):
                         found.append({"name": entry.name, "path": entry.path})
                 except OSError:
                     continue
