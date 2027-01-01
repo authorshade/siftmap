@@ -27,6 +27,7 @@ from siftmap.config import GraphOptions, ScanOptions, data_dir
 from siftmap.graph import describe
 from siftmap.images import make_thumbnail
 from siftmap.pipeline import Progress, ScanCancelled, ScanResult, scan
+from siftmap.power import full_speed
 from siftmap.scanner import UnsafeRootError, check_root, is_hidden
 
 log = logging.getLogger(__name__)
@@ -79,7 +80,8 @@ class Session:
 
     def _scan(self, root: Path, options: ScanOptions, progress: Progress) -> None:
         try:
-            result = scan(root, options, self.cache, embeddings.load_embedder(), progress)
+            with full_speed():
+                result = scan(root, options, self.cache, embeddings.load_embedder(), progress)
             with self.lock:
                 self.result = result
         except ScanCancelled:

@@ -5,6 +5,8 @@ from pathlib import Path
 
 CHUNK = 1024 * 1024
 HEAD = 64 * 1024
+# Equal files this small are mostly defaults like "{}", deleting them frees nothing.
+MIN_SIZE = 100
 
 
 def sha256_file(path: Path, limit: int | None = None) -> str:
@@ -33,7 +35,7 @@ def find_duplicates(
     """
     by_size: dict[int, list[tuple[int, Path]]] = defaultdict(list)
     for file_id, path, size in files:
-        if size > 0:
+        if size >= MIN_SIZE:
             by_size[size].append((file_id, path))
 
     groups: dict[str, list[int]] = {}

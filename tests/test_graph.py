@@ -6,7 +6,7 @@ from conftest import by_name, write
 
 from siftmap import pipeline
 from siftmap.config import GraphOptions, ScanOptions
-from siftmap.embeddings import WordEmbedder, split_chunks
+from siftmap.embeddings import WordEmbedder, split_chunks, without_common_part
 from siftmap.graph import build_graph, describe, find_clusters, pick_keeper
 from siftmap.pipeline import Progress, ScanCancelled, scan
 from siftmap.similarity import nearest_pairs
@@ -33,6 +33,16 @@ def test_describe_lists_everything_the_page_needs(library, run):
     [group] = page["duplicates"]
     keep = next(n for n in page["nodes"] if n["id"] == group["keep"])
     assert keep["name"] == "kira.txt"  # although "kira (1).txt" is older
+
+
+def test_what_all_files_share_does_not_link_them():
+    rng = np.random.default_rng(1)
+    topics = np.repeat(rng.normal(size=(20, 64)), 3, axis=0)
+    vectors = topics + 0.3 * rng.normal(size=topics.shape) + 2 * rng.normal(size=64)
+    before = vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
+    after = without_common_part(vectors)
+    assert before[0] @ before[3] > 0.6
+    assert after[0] @ after[3] < 0.4 < after[0] @ after[1]
 
 
 def test_node_limit_drops_whole_clusters(library, run):

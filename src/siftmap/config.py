@@ -34,7 +34,7 @@ class ScanOptions:
 
 @dataclass(frozen=True)
 class GraphOptions:
-    text_threshold: float = 0.55
+    text_threshold: float = 0.45
     image_threshold: float = 0.86
     show_singles: bool = False
     max_nodes: int = 1500

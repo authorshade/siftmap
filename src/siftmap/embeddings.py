@@ -43,9 +43,20 @@ def unit_rows(matrix: np.ndarray) -> np.ndarray:
     return matrix / np.where(norms == 0, 1, norms)
 
 
+def without_common_part(vectors: np.ndarray) -> np.ndarray:
+    """Take out what all files of the folder share, such as the language or a formal tone.
+
+    Otherwise any two reports in the same language look related. The average of a few
+    files says little, so it counts less in small folders.
+    """
+    unit = unit_rows(vectors)
+    share = len(unit) / (len(unit) + 30)
+    return unit_rows(unit - share * unit.mean(axis=0)).astype(np.float32)
+
+
 class SemanticEmbedder:
-    threshold = 0.55
-    floor = 0.40
+    threshold = 0.45
+    floor = 0.25
 
     def __init__(self, download: bool = False):
         _quiet_downloads()
@@ -70,7 +81,7 @@ class SemanticEmbedder:
         return unit_rows(np.stack(rows)).astype(np.float32)
 
     def finish(self, vectors: np.ndarray) -> np.ndarray:
-        return unit_rows(vectors)
+        return without_common_part(vectors)
 
 
 class WordEmbedder:

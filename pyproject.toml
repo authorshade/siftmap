@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "siftmap"
-version = "0.1.0"
+version = "0.1.1"
 description = "Finds duplicate and related files on your disk and draws them as a graph. Runs locally."
 readme = "README.md"
 requires-python = ">=3.11"

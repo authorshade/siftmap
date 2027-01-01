@@ -68,6 +68,11 @@ def test_duplicates_need_equal_content(tmp_path):
 
 
 def test_hard_links_are_not_duplicates(tmp_path):
-    first = write(tmp_path / "1", b"data")
+    first = write(tmp_path / "1", b"data" * 100)
     os.link(first, tmp_path / "2")
-    assert find_duplicates([(0, first, 4), (1, tmp_path / "2", 4)]) == {}
+    assert find_duplicates([(0, first, 400), (1, tmp_path / "2", 400)]) == {}
+
+
+def test_tiny_files_are_not_duplicates(tmp_path):
+    paths = [write(tmp_path / "a.json", "{}"), write(tmp_path / "b.json", "{}")]
+    assert find_duplicates((i, p, 2) for i, p in enumerate(paths)) == {}

@@ -76,7 +76,7 @@ closed.
 
 | | |
 |---|---|
-| Copies | Files of the same size are compared by SHA-256 |
+| Copies | Files of the same size are compared by SHA-256. Files under 100 bytes are left out |
 | Texts | PDF, DOCX, PPTX, XLSX, ODF, RTF, HTML, plain text and code, compared with `paraphrase-multilingual-MiniLM-L12-v2` |
 | Images | Compared with pHash and dHash. Finds resized, recompressed and slightly cropped versions |
 | Clusters | Found with the Louvain algorithm |

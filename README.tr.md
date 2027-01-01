@@ -80,7 +80,7 @@ Silmek için `siftmap clear-cache` komutunu çalıştır ya da siftmap kapalıyk
 
 | | |
 |---|---|
-| Kopyalar | Boyutu aynı olan dosyaların SHA-256 özetleri karşılaştırılır |
+| Kopyalar | Boyutu aynı olan dosyaların SHA-256 özetleri karşılaştırılır. 100 bayttan küçük dosyalara bakılmaz |
 | Metinler | PDF, DOCX, PPTX, XLSX, ODF, RTF, HTML, düz metin ve kod okunur, `paraphrase-multilingual-MiniLM-L12-v2` modeliyle karşılaştırılır |
 | Görseller | pHash ve dHash ile karşılaştırılır. Küçültülmüş, yeniden sıkıştırılmış ve hafif kırpılmış halleri bulunur |
 | Kümeler | Louvain algoritmasıyla ayrılır |
