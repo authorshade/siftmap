@@ -52,7 +52,7 @@ def _serve(port: int, open_browser: bool) -> None:
 
     from siftmap.server import create_app
 
-    port = _free_port(port)
+    port = free_port(port)
     token = secrets.token_urlsafe(24)
     link = f"http://127.0.0.1:{port}/?token={token}"
     print(f"siftmap is running, press Ctrl+C to stop.\n{link}", flush=True)
@@ -62,7 +62,7 @@ def _serve(port: int, open_browser: bool) -> None:
     uvicorn.run(create_app(token), host="127.0.0.1", port=port, log_level="warning")
 
 
-def _free_port(wanted: int) -> int:
+def free_port(wanted: int) -> int:
     for port in (wanted, 0):
         with socket.socket() as probe:
             try:

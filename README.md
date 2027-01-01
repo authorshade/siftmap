@@ -12,7 +12,23 @@ Your files stay on your computer. You don't need an account.
 
 ## Install
 
-You need Python 3.11 or newer.
+### Windows
+
+Download `siftmap.exe` from the [latest release](https://github.com/authorshade/siftmap/releases/latest)
+and double-click it. There is nothing to install and you don't need Python.
+
+The file isn't signed, so Windows may show a warning the first time. Click **More info**, then **Run
+anyway**.
+
+After the first scan, press **Download model** on the left to also find documents that are close in
+meaning. The language model is about 230 MB and is downloaded once. siftmap works offline afterwards.
+Without the model, texts are compared by the words they share.
+
+To remove siftmap, delete `siftmap.exe` and the `%LOCALAPPDATA%\siftmap` folder.
+
+### With Python
+
+On Linux and macOS, or to run it from source, you need Python 3.11 or newer.
 
 ```
 git clone https://github.com/authorshade/siftmap
@@ -24,11 +40,10 @@ siftmap
 
 The last command opens siftmap in your browser.
 
-`siftmap download-model` downloads the language model, about 230 MB. You only do this once, and
-siftmap works offline afterwards. Without the model, texts are compared by the words they share. That
-is faster, but it misses documents that say the same thing in different words.
+`siftmap download-model` downloads the language model. Scans are faster without it, but they miss
+documents that say the same thing in different words.
 
-For HEIC photos: `pip install ".[heic]"`
+For HEIC photos, run `pip install ".[heic]"`. The Windows program already supports them.
 
 To try it on sample files first, run `python tools/make_demo.py demo` and scan the `demo` folder.
 
@@ -51,10 +66,11 @@ To try it on sample files first, run `python tools/make_demo.py demo` and scan t
 - Moving never overwrites another file.
 - It doesn't scan system folders. It skips Git repositories, folders like `node_modules` and OneDrive
   files that are only in the cloud.
-- The page is only available on your own computer, through the link printed in the terminal.
+- It only runs on your own computer. Other sites and other users of the computer can't reach it.
 
 To make the next scan faster, siftmap keeps a short piece of each document in your user folder. Run
-`siftmap clear-cache` to delete it.
+`siftmap clear-cache` to delete it, or delete `%LOCALAPPDATA%\siftmap\cache.db` while siftmap is
+closed.
 
 ## How it works
 
@@ -90,6 +106,14 @@ uv run pytest
 uv run ruff check .
 ```
 
+To build `dist/siftmap.exe` on Windows:
+
+```
+uv sync --extra semantic --extra heic --extra window --group build
+uv run --no-sync pyinstaller packaging/siftmap.spec
+```
+
 ## License
 
-MIT. The bundled libraries have their own licenses, see `src/siftmap/static/vendor/LICENSES.txt`.
+MIT. The bundled libraries have their own licenses, see `src/siftmap/static/vendor/LICENSES.txt`. For
+the Windows program they are in `licenses.txt`, next to it on the release page.

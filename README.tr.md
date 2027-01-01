@@ -12,7 +12,23 @@ Dosyaların bilgisayarından çıkmaz. Hesap açman gerekmez.
 
 ## Kurulum
 
-Python 3.11 veya üstü gerekir.
+### Windows
+
+[Son sürümden](https://github.com/authorshade/siftmap/releases/latest) `siftmap.exe` dosyasını indirip
+çift tıkla. Kurulum yok, Python da gerekmez.
+
+Dosya imzalı olmadığı için Windows ilk açılışta uyarı gösterebilir. **Ek bilgi**'ye, sonra **Yine de
+çalıştır**'a bas.
+
+İlk taramadan sonra soldaki **Modeli indir** düğmesine basarsan anlamca yakın belgeler de bulunur.
+Yaklaşık 230 MB'lık dil modeli bir kez indirilir, sonrasında internet gerekmez. Model olmadan metinler
+ortak kelimelerine göre karşılaştırılır.
+
+Kaldırmak için `siftmap.exe` dosyasını ve `%LOCALAPPDATA%\siftmap` klasörünü sil.
+
+### Python ile
+
+Linux ve macOS'ta ya da kaynak koddan çalıştırmak için Python 3.11 veya üstü gerekir.
 
 ```
 git clone https://github.com/authorshade/siftmap
@@ -24,11 +40,11 @@ siftmap
 
 Son komut tarayıcıda siftmap'i açar.
 
-`siftmap download-model` yaklaşık 230 MB'lık dil modelini indirir. Bunu bir kez yapman yeterli,
-sonrasında internet gerekmez. Modeli indirmezsen metinler ortak kelimelerine göre karşılaştırılır.
-Tarama hızlanır ama aynı şeyi farklı kelimelerle anlatan belgeler gözden kaçar.
+`siftmap download-model` dil modelini indirir. Modeli indirmezsen tarama hızlanır ama aynı şeyi farklı
+kelimelerle anlatan belgeler gözden kaçar.
 
-HEIC fotoğraflar için: `pip install ".[heic]"`
+HEIC fotoğraflar için `pip install ".[heic]"` komutunu çalıştır. Windows programında bu destek hazır
+gelir.
 
 Kendi dosyalarından önce örnek dosyalarda denemek istersen `python tools/make_demo.py demo` komutunu
 çalıştır, sonra oluşan `demo` klasörünü tara.
@@ -53,10 +69,12 @@ Kendi dosyalarından önce örnek dosyalarda denemek istersen `python tools/make
 - Taşırken başka bir dosyanın üzerine yazmaz.
 - Sistem klasörlerini taramaz. Git depolarını, `node_modules` gibi klasörleri ve yalnızca bulutta
   duran OneDrive dosyalarını atlar.
-- siftmap'in sayfası yalnızca kendi bilgisayarında, terminalde yazan bağlantıyla açılır.
+- siftmap yalnızca kendi bilgisayarında çalışır. Başka siteler ve bilgisayarın diğer kullanıcıları
+  erişemez.
 
 siftmap yeniden taramayı hızlandırmak için her belgeden kısa bir parçayı kullanıcı klasöründe saklar.
-Silmek için `siftmap clear-cache` komutunu çalıştır.
+Silmek için `siftmap clear-cache` komutunu çalıştır ya da siftmap kapalıyken
+`%LOCALAPPDATA%\siftmap\cache.db` dosyasını sil.
 
 ## Nasıl çalışıyor
 
